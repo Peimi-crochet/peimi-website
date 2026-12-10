@@ -636,7 +636,8 @@ body.modal-open{overflow:hidden;}
   .buyer-feedback-heading h2{font-size:30px;}
 }
 </style>
-<link rel="alternate" hreflang="en" href="https://peimicrochet.com/"><link rel="alternate" hreflang="es" href="https://peimicrochet.com/es/"><link rel="alternate" hreflang="fr" href="https://peimicrochet.com/fr/"><link rel="alternate" hreflang="ja" href="https://peimicrochet.com/ja/"><link rel="alternate" hreflang="ko" href="https://peimicrochet.com/ko/"><link rel="alternate" hreflang="x-default" href="https://peimicrochet.com/"></head><body>
+<link rel="alternate" hreflang="en" href="https://peimicrochet.com/"><link rel="alternate" hreflang="es" href="https://peimicrochet.com/es/"><link rel="alternate" hreflang="fr" href="https://peimicrochet.com/fr/"><link rel="alternate" hreflang="ja" href="https://peimicrochet.com/ja/"><link rel="alternate" hreflang="ko" href="https://peimicrochet.com/ko/"><link rel="alternate" hreflang="x-default" href="https://peimicrochet.com/"><style>@media(min-width:769px){#hero{min-height:800px}.hero-slide:first-child .hero-h1{font-size:64px;line-height:1.02}}</style>
+</head><body>
 
 <!-- NAV -->
 <nav id="nav">
@@ -1536,7 +1537,9 @@ body.modal-open{overflow:hidden;}
     }
   });
 
-  requestAnimationFrame(open);
+  // Do not interrupt buyers arriving at, or actively completing, a quote.
+  const quoteRequested=()=>location.hash==='#contact' || document.querySelector('#quoteForm')?.contains(document.activeElement);
+  if(!quoteRequested()) requestAnimationFrame(()=>{if(!quoteRequested()) open();});
 })();
 </script>
 
