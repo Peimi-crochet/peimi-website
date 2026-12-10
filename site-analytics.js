@@ -1,4 +1,6 @@
 (function(){
+  var isProductionHost=['peimicrochet.com','www.peimicrochet.com'].indexOf(window.location.hostname.toLowerCase())!==-1;
+  if(isProductionHost){
   var gaId='G-H0CXPFT4TM';
   var ga=document.createElement('script');
   ga.async=true;
@@ -14,9 +16,10 @@
     t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   })(window,document,'clarity','script','y5cvknahr7');
+  }
 
   window.peimiTrack=function(eventName,params){
-    if(typeof window.gtag==='function'){
+    if(isProductionHost && typeof window.gtag==='function'){
       window.gtag('event',eventName,params||{});
     }
   };
