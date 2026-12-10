@@ -1,4 +1,6 @@
 (function(){
+  var isProductionHost=['peimicrochet.com','www.peimicrochet.com'].indexOf(window.location.hostname.toLowerCase())!==-1;
+  if(isProductionHost){
   var gaId='G-H0CXPFT4TM';
   var ga=document.createElement('script');
   ga.async=true;
@@ -14,9 +16,10 @@
     t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   })(window,document,'clarity','script','y5cvknahr7');
+  }
 
   window.peimiTrack=function(eventName,params){
-    if(typeof window.gtag==='function'){
+    if(isProductionHost && typeof window.gtag==='function'){
       window.gtag('event',eventName,params||{});
     }
   };
@@ -111,6 +114,8 @@
       option.addEventListener('click',function(){
         window.peimiTrack('whatsapp_advisor_selected',{
           page_path:window.location.pathname,
+          product_reference:productReference||'',
+          product_category:document.body.getAttribute('data-product-category')||'',
           advisor:option.getAttribute('data-wa-number')==='8615089572877'?'Fung':'Maggie',
           source_link:whatsappTarget
         });
@@ -125,6 +130,8 @@
         event.preventDefault();
         window.peimiTrack('whatsapp_click',{
           page_path:window.location.pathname,
+          product_reference:productReference||'',
+          product_category:document.body.getAttribute('data-product-category')||'',
           link_text:(link.textContent||'').trim(),
           destination:link.getAttribute('href')||''
         });
@@ -136,6 +143,8 @@
       link.addEventListener('click',function(){
         window.peimiTrack('contact_cta_click',{
           page_path:window.location.pathname,
+          product_reference:productReference||'',
+          product_category:document.body.getAttribute('data-product-category')||'',
           link_text:(link.textContent||'').trim(),
           destination:link.getAttribute('href')||''
         });
@@ -153,4 +162,5 @@
     });
   });
 })();
+
 
