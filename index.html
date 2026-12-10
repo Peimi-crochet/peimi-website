@@ -1303,6 +1303,9 @@ body.modal-open{overflow:hidden;}
         <input type="hidden" name="page_url" value="">
         <input type="hidden" name="referrer_url" value="">
         <input type="hidden" name="source_category" value="">
+        <input type="hidden" name="requested_product" value="">
+        <input type="hidden" name="source_product_page" value="">
+        <p id="quoteProductContext" class="small" hidden></p>
         <p id="quote-form-help">Fields marked * are required. Final pricing and timing are confirmed after reviewing your requirements.</p>
         <div class="form-row">
           <div class="form-group">
@@ -1630,6 +1633,21 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
       const cleanUrl=window.location.pathname+(cleanQuery?'?'+cleanQuery:'')+window.location.hash;
       window.history.replaceState({},document.title,cleanUrl);
     }
+    const requestedProductField=quoteForm.querySelector('input[name="requested_product"]');
+    const sourceProductPageField=quoteForm.querySelector('input[name="source_product_page"]');
+    const productContext=document.getElementById('quoteProductContext');
+    const allowedProducts={
+      'classic-crochet-bunny':{name:'Classic Crochet Bunny',page:'/dolls/classic-crochet-bunny.html'},
+      'emotional-support-turtle':{name:'Emotional Support Crochet Turtle',page:'/emotional-support/crochet-turtle.html'},
+      'mixed-flower-bouquet':{name:'Mixed Crochet Flower Bouquet',page:'/bouquets/mixed-flower.html'}
+    };
+    let requestedProduct=null;
+    try{
+      const stored=JSON.parse(window.sessionStorage.getItem('peimiQuoteProduct') || 'null');
+      window.sessionStorage.removeItem('peimiQuoteProduct');
+      if(stored && Object.prototype.hasOwnProperty.call(allowedProducts,stored.reference)) requestedProduct={reference:stored.reference,...allowedProducts[stored.reference]};
+    }catch(error){}
+    if(requestedProduct && productContext){productContext.hidden=false;productContext.textContent='Requesting pricing for: '+requestedProduct.name;}
     const originalButtonText=submitButton.textContent;
 
     const trackEvent=(eventName,params={})=>{
@@ -1649,6 +1667,8 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
     };
 
     const syncLeadSource=()=>{
+      if(requestedProductField) requestedProductField.value=requestedProduct ? requestedProduct.name+' ['+requestedProduct.reference+']' : '';
+      if(sourceProductPageField) sourceProductPageField.value=requestedProduct ? requestedProduct.page : '';
       if(pageUrlField){
         pageUrlField.value=window.location.href;
       }
@@ -1677,7 +1697,8 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
       trackEvent('quote_form_start',{
         page_path:window.location.pathname,
         source_category:sourceCategoryField ? sourceCategoryField.value : '',
-        selected_category:productField ? productField.value : ''
+        selected_category:productField ? productField.value : '',
+        product_reference:requestedProduct ? requestedProduct.reference : ''
       });
     },{once:true});
 
@@ -1691,6 +1712,7 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
         page_path:window.location.pathname,
         source_category:sourceCategoryField ? sourceCategoryField.value : '',
         selected_category:productField ? productField.value : '',
+        product_reference:requestedProduct ? requestedProduct.reference : '',
         has_whatsapp:whatsappField && whatsappField.value.trim() ? 'yes' : 'no',
         has_delivery_window:deliveryWindowField && deliveryWindowField.value.trim() ? 'yes' : 'no'
       });
@@ -1710,6 +1732,7 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
           page_path:window.location.pathname,
           source_category:sourceCategoryField ? sourceCategoryField.value : '',
           selected_category:productField ? productField.value : '',
+        product_reference:requestedProduct ? requestedProduct.reference : '',
           has_whatsapp:whatsappField && whatsappField.value.trim() ? 'yes' : 'no',
           has_delivery_window:deliveryWindowField && deliveryWindowField.value.trim() ? 'yes' : 'no'
         });
@@ -1724,6 +1747,7 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
           page_path:window.location.pathname,
           source_category:sourceCategoryField ? sourceCategoryField.value : '',
           selected_category:productField ? productField.value : '',
+        product_reference:requestedProduct ? requestedProduct.reference : '',
           has_whatsapp:whatsappField && whatsappField.value.trim() ? 'yes' : 'no',
           has_delivery_window:deliveryWindowField && deliveryWindowField.value.trim() ? 'yes' : 'no',
           message:error.message
@@ -1823,3 +1847,4 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
 </script>
 </body>
 </html>
+
