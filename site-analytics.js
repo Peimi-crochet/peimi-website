@@ -111,6 +111,8 @@
       option.addEventListener('click',function(){
         window.peimiTrack('whatsapp_advisor_selected',{
           page_path:window.location.pathname,
+          product_reference:productReference||'',
+          product_category:document.body.getAttribute('data-product-category')||'',
           advisor:option.getAttribute('data-wa-number')==='8615089572877'?'Fung':'Maggie',
           source_link:whatsappTarget
         });
@@ -125,6 +127,8 @@
         event.preventDefault();
         window.peimiTrack('whatsapp_click',{
           page_path:window.location.pathname,
+          product_reference:productReference||'',
+          product_category:document.body.getAttribute('data-product-category')||'',
           link_text:(link.textContent||'').trim(),
           destination:link.getAttribute('href')||''
         });
@@ -136,6 +140,8 @@
       link.addEventListener('click',function(){
         window.peimiTrack('contact_cta_click',{
           page_path:window.location.pathname,
+          product_reference:productReference||'',
+          product_category:document.body.getAttribute('data-product-category')||'',
           link_text:(link.textContent||'').trim(),
           destination:link.getAttribute('href')||''
         });
@@ -153,4 +159,5 @@
     });
   });
 })();
+
 
