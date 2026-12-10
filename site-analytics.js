@@ -30,6 +30,14 @@
       });
     });
 
+    document.querySelectorAll('a[data-quote-product]').forEach(function(link){
+      link.addEventListener('click',function(){
+        try{window.sessionStorage.setItem('peimiQuoteProduct',JSON.stringify({reference:link.getAttribute('data-quote-product'),name:link.getAttribute('data-quote-product-name'),page:window.location.pathname}));}catch(error){}
+      });
+    });
+    var productReference=document.body.getAttribute('data-product-reference');
+    if(productReference) window.peimiTrack('product_detail_view',{product_reference:productReference,product_category:document.body.getAttribute('data-product-category'),page_path:window.location.pathname});
+
     var currentPath=window.location.pathname.replace(/\/+/g,'/');
     var localeMatch=currentPath.match(/^\/(es|fr|ja|ko)(?=\/|$)/);
     var currentLocale=localeMatch?localeMatch[1]:'en';
@@ -145,3 +153,4 @@
     });
   });
 })();
+
