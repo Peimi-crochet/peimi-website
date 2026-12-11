@@ -1,0 +1,7 @@
+.procurement-page .hero img{height:auto;aspect-ratio:auto;object-fit:contain;background:transparent;border:0;padding:0;display:block}
+.procurement-actions{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.procurement-secondary{color:var(--text);text-decoration:none;border-bottom:1px solid var(--gold);font-size:14px}
+.procurement-page .hero h1{font-size:46px;overflow-wrap:break-word}
+.procurement-reference{border-top:1px solid var(--line)}
+@media(max-width:760px){.procurement-page .hero h1{font-size:36px}.procurement-actions{align-items:stretch}.procurement-actions .btn{text-align:center}.procurement-secondary{align-self:flex-start}.procurement-page th,.procurement-page td{padding:10px;overflow-wrap:anywhere}.procurement-page table{font-size:13px}.procurement-page .facts{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.procurement-page .facts{grid-template-columns:1fr}}
