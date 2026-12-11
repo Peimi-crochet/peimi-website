@@ -30,6 +30,12 @@
         try{
           window.sessionStorage.setItem('peimiQuoteCategory',link.getAttribute('data-quote-category')||'');
         }catch(error){}
+        window.peimiTrack('quote_cta_click',{
+          page_path:window.location.pathname,
+          source_category:link.getAttribute('data-quote-category')||'',
+          cta_placement:link.getAttribute('data-quote-placement')||'unknown',
+          cta_text:(link.textContent||'').trim().slice(0,80)
+        });
       });
     });
 
