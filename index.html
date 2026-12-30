@@ -70,7 +70,7 @@ body{font-family:'Inter',sans-serif;color:#3D2E22;background:#FAF6F0;margin:0;pa
   padding: 4px 0;
   z-index: 1001;
 }
-.nav-item:hover .dropdown {
+.nav-item:hover .dropdown, .nav-item:has(:focus-visible) .dropdown {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -392,6 +392,17 @@ body{font-family:'Inter',sans-serif;color:#3D2E22;background:#FAF6F0;margin:0;pa
 .review-text{font-family:'Playfair Display',serif;font-size:15px;color:#3D2E22;line-height:1.8;font-style:italic;margin-bottom:24px;}
 .review-name{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#2C1F12;}
 .review-from{font-size:11px;color:#8C7A68;margin-top:4px;}
+.review-name a::after{content:"";position:absolute;inset:0}
+.review-card:is(:hover,:focus-within){background:#f5efe6;border-color:#aa8758}
+.review-name{line-height:1.5}
+.review-from{color:#6d5947;line-height:1.5}
+@media(max-width:900px){
+  #insights-library{padding:48px 5%}
+  #insights-library .section-title,#insights .section-title{font-size:clamp(30px,6vw,42px)}
+  .reviews-grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+  .review-card{padding:22px}
+  .review-text{margin-bottom:14px}
+}
 
 /* ===== CONTACT ===== */
 .contact-section{background:#F5EFE6;padding:96px 60px;}
@@ -489,16 +500,19 @@ body.modal-open{overflow:hidden;}
   .buyer-detail{border-bottom:1px solid var(--border);}
 }
 
-@media (max-width: 768px) {
-  .nav-toggle{display:block;}
-  .nav-menu{
+@media (max-width: 1160px) {
+  .nav-toggle{display:block;min-width:44px;min-height:44px;}
+  #nav .nav-menu{
     position:fixed;top:68px;left:0;right:0;bottom:0;
     background:#120e08;flex-direction:column;
-    padding:40px 30px;gap:24px;
-    display:none;
+    padding:12px 6% 84px;gap:0;align-items:stretch;
+    overflow-y:auto;overscroll-behavior:contain;display:none;
   }
-  .nav-menu.show{display:flex;}
-  .nav-menu a{font-size:14px;color:var(--white);}
+  #nav .nav-menu.show{display:flex;}
+  #navMenu>li>a{display:block;font-size:13px;color:var(--white);padding:14px 0;}
+  #navMenu>li>.nav-btn{padding:15px;text-align:center;margin:8px 0 16px;color:#120e08;}
+  #navMenu .nav-dropdown-trigger::after { content:"+";float:right;color:#d9ba87; }
+  #navMenu .active>.nav-dropdown-trigger::after { content:"−"; }
   
   /* Mobile Dropdown */
   .dropdown {
@@ -509,16 +523,12 @@ body.modal-open{overflow:hidden;}
     background: rgba(255,255,255,0.05);
     border: none;
     min-width: 100%;
-    max-height: 0;
-    overflow: hidden;
-    padding: 0;
-    transition: max-height 0.3s ease;
+    display:none;
   }
-  .nav-item.active .dropdown {
-    max-height: 400px;
-    padding: 10px 0;
-    margin-top: 10px;
-  } .nav-item.active > a::after { content: "▴"; }
+  .nav-item.active .dropdown {display:block;}
+  #navMenu .dropdown a{padding:13px 16px;font-size:12px;line-height:1.5;white-space:normal;text-transform:none;letter-spacing:.04em;color:#f4eadc!important;}
+}
+@media (max-width: 768px) {
   
 #hero{min-height:100svh;padding-bottom:0;flex-direction:column;}
   .hero-h1{font-size:38px;letter-spacing:-1px;line-height:1.1;}
@@ -583,17 +593,85 @@ body.modal-open{overflow:hidden;}
 <link rel="alternate" hreflang="en" href="https://peimicrochet.com/"><link rel="alternate" hreflang="es" href="https://peimicrochet.com/es/"><link rel="alternate" hreflang="fr" href="https://peimicrochet.com/fr/"><link rel="alternate" hreflang="ja" href="https://peimicrochet.com/ja/"><link rel="alternate" hreflang="ko" href="https://peimicrochet.com/ko/"><link rel="alternate" hreflang="x-default" href="https://peimicrochet.com/"><style>@media(min-width:769px){#hero{min-height:800px}.hero-slide:first-child .hero-h1{font-size:64px;line-height:1.02}}</style>
 <link rel="stylesheet" href="/buyer-planning.css?v=20261210">
 <link rel="stylesheet" href="/buyer-brief.css?v=1">
+<style>
+/* Let buyers go straight to the collection they want to sample. */
+#featured-collections,#products {scroll-margin-top:68px}
+.gift-edit {width:min(90%,1240px);margin:auto;padding:clamp(32px,4vw,60px) 0 32px;color:#2c1f12}
+.gift-edit a {color:inherit;text-decoration:none}
+.gift-edit a:focus-visible {outline:3px solid #8c5e2e;outline-offset:4px}
+.gift-heading,.gift-categories strong,.gift-guides {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gift-heading {align-items:baseline;flex-wrap:wrap;margin-bottom:26px}
+.gift-heading h2 {font:400 clamp(30px,3.3vw,48px)/1.12 Georgia,serif;letter-spacing:-.035em}
+.gift-heading a,.gift-guides a {font:500 14px/1.5 Inter,Arial,sans-serif}
+.gift-heading a {border-bottom:1px solid #b08d57;padding-bottom:3px}
+.gift-categories {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.gift-categories img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.gift-categories strong {margin:15px 0 6px;font:400 clamp(18px,1.65vw,23px)/1.2 Georgia,serif;letter-spacing:-.025em}
+.gift-categories small {display:block;color:#705b49;font-size:14px;line-height:1.5}
+.gift-guides {justify-content:flex-start;gap:clamp(24px,5vw,80px);border-top:1px solid #d5c7b5;margin-top:32px;padding-top:21px}
+.gift-guides a:first-child {color:#725023;font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.15em}
+.gift-guides svg {vertical-align:middle;margin-right:9px}
+.gift-edit span {display:inline-block;flex:none;color:#805226;margin-left:4px;font:400 18px/1 Arial,sans-serif;transition:transform .18s ease}
+.gift-edit a:hover {color:#82471f}
+.gift-edit a:hover span {transform:translateX(4px)}
+@media(max-width:970px){
+  .gift-categories {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .gift-guides{flex-wrap:wrap;gap:14px 30px}
+}
+@media(max-width:650px){
+  .gift-heading {margin-bottom:20px;gap:10px}
+  .gift-heading h2 {font-size:clamp(24px,6.8vw,32px)}
+  .gift-heading a {font-size:13px}
+  .gift-categories strong {font-size:clamp(16px,4.3vw,19px);gap:0;margin:10px 0 3px;text-wrap:balance}
+  .gift-categories strong span {font-size:16px}
+  .gift-categories small {font-size:12px}
+  .gift-guides {display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px;padding:8px 0 0}
+  .gift-guides a {display:flex;align-items:center;min-height:44px}
+  .gift-guides span {margin-left:6px}
+}
+@media(max-width:370px){
+  .gift-categories strong span {display:none}
+  .gift-guides a {font-size:13px}
+}
+/* Keep both contact paths in the viewport, including long category options. */
+#contact { scroll-margin-top:68px }
+#contact .contact-grid > *, #quoteForm .form-group { min-width:0 }
+#quoteForm .form-row { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#quoteForm :is(input,select,textarea) { width:100%;min-width:0;max-width:100%;box-sizing:border-box }
+#quoteForm :is(input,select,textarea):focus-visible { outline:2px solid #80572e;outline-offset:2px }
+#quoteForm #quote-form-help { margin-bottom:20px;font-size:14px;line-height:1.55 }
+@media(max-width:1080px){
+  #contact { padding:52px 5% }
+  #contact .contact-grid { gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) }
+  #contact .form-wrap,#contact .amy-card { padding:24px }
+}
+@media(max-width:900px){
+  #contact .contact-grid { grid-template-columns:minmax(0,1fr);max-width:680px }
+  #contact .form-wrap { order:-1 }
+  #contact .section-title { display:none }
+  #contact .amy-card { margin-top:12px }
+}
+@media(max-width:600px){
+  #contact { padding:24px 4% 50px }
+  #contact .form-wrap,#contact .amy-card { padding:22px 5% }
+  #contact .form-title { font-size:25px;line-height:1.2;margin-bottom:12px }
+  #quoteForm .form-row { grid-template-columns:minmax(0,1fr);gap:0 }
+  #quoteForm :is(input,select,textarea) { font-size:16px;padding:12px 10px;min-height:46px }
+  #quoteForm textarea { height:160px;line-height:1.4 }
+  #quoteForm .form-group label { color:#604c3b;letter-spacing:.09em }
+}
+</style>
 </head><body>
 
 <!-- NAV -->
 <nav id="nav">
   <a href="#" class="logo">PEI<em>MI</em></a>
-  <button class="nav-toggle" id="navToggle">☰</button>
+  <button type="button" class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Main menu">☰</button>
   <ul class="nav-menu" id="navMenu">
     <li><a href="/">HOME</a></li>
     <li class="nav-item">
-      <a href="#products" class="nav-dropdown-trigger">PRODUCTS</a>
-      <ul class="dropdown">
+      <a href="#products" class="nav-dropdown-trigger" aria-controls="productMenu">PRODUCTS</a>
+      <ul class="dropdown" id="productMenu">
         <li><a href="/bags.html">Crochet Bags</a></li>
         <li><a href="/bouquets.html">Handmade Bouquets</a></li>
         <li><a href="/dolls.html">Custom Amigurumi</a></li>
@@ -631,7 +709,7 @@ body.modal-open{overflow:hidden;}
       </div>
       <div class="hero-actions">
         <a href="#contact" class="btn-primary">→ Request Wholesale Quote</a>
-        <a href="#products" class="btn-outline">Explore Product Collections</a>
+        <a href="#featured-collections" class="btn-outline">Explore Product Collections</a>
       </div>
     </div>
   </article>
@@ -702,11 +780,41 @@ body.modal-open{overflow:hidden;}
   </div>
 </div>
 
+<section class="gift-edit" id="featured-collections" aria-labelledby="gift-title">
+  <div class="gift-heading">
+    <h2 id="gift-title">Featured collections</h2>
+    <a href="#products">All products <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="gift-categories">
+    <a href="/bouquets.html#buyer-studio">
+      <img src="/assets/bouquet-new/product_11.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Pink and blue wrapped crochet bouquets">
+      <strong>Flower bouquets <span aria-hidden="true">→</span></strong>
+      <small>Plan a holiday order</small>
+    </a>
+    <a href="/dolls.html#buyer-studio">
+      <img src="/assets/dolls/doll_4.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Three crochet bunnies in neutral colors">
+      <strong>Custom amigurumi <span aria-hidden="true">→</span></strong>
+      <small>Choose a sample design</small>
+    </a>
+    <a href="/crochet-keychains.html#buyer-studio">
+      <img src="/assets/keychains/generated/strawberry-clean.webp" width="900" height="900" loading="lazy" decoding="async" alt="Crochet strawberry keychain design concept">
+      <strong>Keychains &amp; charms <span aria-hidden="true">→</span></strong>
+      <small>Explore design concepts</small>
+    </a>
+    <a href="/accessories.html#buyer-studio">
+      <img src="/assets/emotional-support/emo_1.jpg" width="792" height="792" loading="lazy" decoding="async" alt="Crochet turtle holding an affirmation card">
+      <strong>Emotional support gifts <span aria-hidden="true">→</span></strong>
+      <small>Pair a character with a card</small>
+    </a>
+  </div>
+  <div class="gift-guides">
+    <a href="/blog/index.html"><svg width="21" height="19" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 4Q6 1 1 3v14q5-2 10 1 5-3 10-1V3q-5-2-10 1v14"/></svg>Buying guides</a>
+    <a href="/blog/wholesale-crochet-sourcing-problems-solutions.html">10 common sourcing problems <span aria-hidden="true">→</span></a>
+    <a href="/blog/emotional-support-crochet-retail-guide.html">Choosing comfort gifts for retail <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
 <!-- VERIFIED BUYER FEEDBACK -->
-<aside class="pm-buy" aria-labelledby="pm-question">
-  <div><h2 id="pm-question">Ordering a collection or developing a new design?</h2><p>For existing styles, send the product names and quantity per style. For an original design, include artwork you can use, finished measurements and a packaging reference. Add your delivery city and target date to either request.</p></div>
-  <div class="pm-actions"><a href="/market-hot-picks.html">Browse wholesale picks →</a><a class="pm-cta" href="/blog/index.html">Buying guides</a></div>
-</aside>
 <section class="buyer-feedback" id="buyer-feedback" aria-label="Real buyer feedback">
   <div class="buyer-feedback-inner">
     <div class="buyer-feedback-heading">
@@ -881,6 +989,7 @@ body.modal-open{overflow:hidden;}
           <a href="bags.html" style="color:#2C1F12;border-bottom:1px solid #B18A50;text-decoration:none;padding:5px 0;">Crochet Bags</a>
           <a href="bouquets.html" style="color:#2C1F12;border-bottom:1px solid #B18A50;text-decoration:none;padding:5px 0;">Flower Bouquets</a>
           <a href="dolls.html" style="color:#2C1F12;border-bottom:1px solid #B18A50;text-decoration:none;padding:5px 0;">Custom Amigurumi</a>
+          <a href="crochet-keychains.html" style="color:#2C1F12;border-bottom:1px solid #B18A50;text-decoration:none;padding:5px 0;">Keychains &amp; Bag Charms</a>
           <a href="accessories.html" style="color:#2C1F12;border-bottom:1px solid #B18A50;text-decoration:none;padding:5px 0;">Emotional Support Gifts</a>
           <a href="micro-accessories.html" style="color:#2C1F12;border-bottom:1px solid #B18A50;text-decoration:none;padding:5px 0;">Micro Crochet Jewelry</a>
           <a href="crochet-home-decor.html" style="color:#2C1F12;border-bottom:1px solid #B18A50;text-decoration:none;padding:5px 0;">Crochet Home Decor</a>
@@ -1198,29 +1307,28 @@ body.modal-open{overflow:hidden;}
         <div class="review-from">For boutiques, resort shops, and gift retail</div>
       </div>
       <div class="review-card">
-        <p class="review-text">Compare crochet bouquets, comfort gifts, micro accessories, and seasonal capsules for 2026 buying plans.</p>
-        <div class="review-name"><a href="blog/2026-crochet-gift-trends-wholesale-buyers.html" style="color:#2C1F12;">2026 Crochet Gift Trends for Wholesale Buyers</a></div>
-        <div class="review-from">For florists, gift shops, and seasonal programs</div>
+        <p class="review-text">Check what a factory includes in its price and which details to approve before bulk production.</p>
+        <div class="review-name"><a href="blog/wholesale-crochet-sourcing-problems-solutions.html" style="color:#2C1F12;">10 Crochet Sourcing Problems Solved</a></div>
+        <div class="review-from">For buyers comparing suppliers</div>
       </div>
       <div class="review-card">
-        <p class="review-text">Browse all published sourcing articles in one place and connect each product page to a matching guide.</p>
-        <div class="review-name"><a href="blog/index.html" style="color:#2C1F12;">View the PEIMI Blog Hub</a></div>
-        <div class="review-from">For internal linking and buyer education</div>
+        <p class="review-text">Pair a crochet character with a message card for a bookstore display or a gift shop counter.</p>
+        <div class="review-name"><a href="blog/emotional-support-crochet-retail-guide.html" style="color:#2C1F12;">Emotional Support Crochet Retail Guide</a></div>
+        <div class="review-from">For gift shops and booksellers</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- INSIGHTS -->
-<section class="insights-section" id="insights" style="padding:80px 60px;background:#fff;">
+<section class="insights-section" id="insights" style="padding:clamp(40px,6vw,80px) 5%;background:#fff;">
   <div class="section-inner" style="max-width:1240px;margin:0 auto;">
-    <div class="section-tag">Expert Insights</div>
-    <h2 class="section-title">Industry Perspective &amp; Trends</h2>
+    <div class="section-label">Wholesale inquiries</div>
+    <h2 class="section-title" id="pm-question">Ordering a collection or developing a new design?</h2>
     <div id="weekly-insight-content" style="margin-top:40px;line-height:1.8;color:#555;">
       <article>
-        <h3 style="color:#120E08;margin-bottom:15px;">What Buyers Are Prioritizing in Handmade Crochet Collections</h3>
-        <p>Current buyer interest is clustering around products that are easier to merchandise and easier to explain: everlasting floral gifting, meaningful comfort gifts, lightweight handmade accessories, and seasonal capsule assortments. For B2B search, that means product pages should answer practical sourcing questions, and category pages should link to matching buying guides.</p>
-        <p>PEIMI now has an opportunity to build a stronger content cluster around bags, bouquets, amigurumi, comfort gifts, micro crochet jewelry, and Christmas collections. The immediate priority is to pair each high-intent category page with a focused buying guide and a central blog hub.</p>
+        <p><strong>For existing styles,</strong> browse our <a href="/market-hot-picks.html">wholesale picks</a> and send us the product names and quantity per style.</p>
+        <p><strong>For a custom design,</strong> share artwork you have permission to use, finished measurements and a packaging reference. Include your delivery city and target arrival date with either <a href="#contact">quote request</a>.</p>
         <p style="margin-top:18px;"><a href="blog/index.html">All Buying Guides</a> · <a href="blog/2026-crochet-gift-trends-wholesale-buyers.html">2026 Gift Trends</a> · <a href="blog/wholesale-crochet-bags-buying-guide.html">Crochet Bags Guide</a> · <a href="blog/source-crochet-bouquets-bulk.html">Bouquet Sourcing</a> · <a href="blog/private-label-amigurumi-guide.html">Amigurumi Development</a></p>
       </article>
     </div>
@@ -1492,9 +1600,9 @@ body.modal-open{overflow:hidden;}
     }
   });
 
-  // Do not interrupt buyers arriving at, or actively completing, a quote.
-  const quoteRequested=()=>location.hash==='#contact' || document.querySelector('#quoteForm')?.contains(document.activeElement);
-  if(!quoteRequested()) requestAnimationFrame(()=>{if(!quoteRequested()) open();});
+  // Leave direct collection and inquiry links unobstructed.
+  const skipOffer=()=>['#contact','#featured-collections','#products'].includes(location.hash) || document.querySelector('#quoteForm')?.contains(document.activeElement);
+  if(!skipOffer()) requestAnimationFrame(()=>{if(!skipOffer()) open();});
 })();
 </script>
 
@@ -1532,25 +1640,36 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
   if(navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('show');
-      navToggle.innerHTML = navMenu.classList.contains('show') ? '&times;' : '&#9776;';
+    const mobileMenu = window.matchMedia('(max-width: 1160px)');
+    const productsLink = navMenu.querySelector('.nav-dropdown-trigger');
+    function showProducts(open) {
+      productsLink.parentElement.classList.toggle('active',open);
+      if(mobileMenu.matches) productsLink.setAttribute('aria-expanded',String(open));
+      else productsLink.removeAttribute('aria-expanded');
+    }
+    function showMenu(open) {
+      navMenu.classList.toggle('show',open);
+      navToggle.textContent = open ? '×' : '☰';
+      navToggle.setAttribute('aria-expanded',String(open));
+      if(!open) showProducts(false);
+      else navMenu.scrollTop=0;
+    }
+    showProducts(false);
+    mobileMenu.addEventListener('change',()=>showMenu(false));
+    navToggle.addEventListener('click',()=>showMenu(!navMenu.classList.contains('show')));
+    navMenu.addEventListener('click',event=>{
+      const link=event.target.closest('a');
+      if(!link || !mobileMenu.matches) return;
+      if(link===productsLink) {
+        event.preventDefault();
+        showProducts(!productsLink.parentElement.classList.contains('active'));
+      } else showMenu(false);
     });
-    // Toggle dropdown on mobile
-    navMenu.querySelectorAll('.nav-item > a').forEach(item => {
-      item.addEventListener('click', (e) => {
-        if(window.innerWidth <= 768) {
-          e.preventDefault();
-          item.parentElement.classList.toggle('active');
-        }
-      });
-    });
-    // Close menu when clicking deep links
-    navMenu.querySelectorAll('.dropdown a').forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('show');
-        navToggle.innerHTML = '&#9776;';
-      });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape' && navMenu.classList.contains('show')) {
+        showMenu(false);
+        navToggle.focus();
+      }
     });
   }
 
@@ -1600,6 +1719,19 @@ document.getElementById('craftVideo').addEventListener('ended',()=>{
       if(stored && Object.prototype.hasOwnProperty.call(allowedProducts,stored.reference)) requestedProduct={reference:stored.reference,...allowedProducts[stored.reference]};
     }catch(error){}
     if(requestedProduct && productContext){productContext.hidden=false;productContext.textContent='Requesting pricing for: '+requestedProduct.name;}
+    // A brief from the buyer panel is a draft. Never send it or replace existing input.
+    try {
+      const draft = JSON.parse(sessionStorage.getItem('peimiBuyerBrief') || 'null');
+      sessionStorage.removeItem('peimiBuyerBrief');
+      if (draft && window.location.hash === '#contact' && !queryCategory && storedCategory === draft.category &&
+          draft.category === normalizedQueryCategory && Date.now() >= draft.time && Date.now()-draft.time < 120000) {
+        const note = quoteForm.querySelector('[name="message"]');
+        if (note && !note.value && typeof draft.note === 'string') note.value = draft.note.slice(0,500);
+        if (deliveryWindowField && !deliveryWindowField.value && /^\d{4}-\d{2}-\d{2}$/.test(draft.date)) {
+          deliveryWindowField.value = 'Arrival by ' + draft.date;
+        }
+      }
+    } catch (_) { /* Storage can be disabled. The regular quote form still works. */ }
     const originalButtonText=submitButton.textContent;
 
     const trackEvent=(eventName,params={})=>{
