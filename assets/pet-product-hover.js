@@ -37,10 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const scene = document.createElement('img');
     scene.className = 'scene';
-    scene.src = `/assets/pet-accessories/${sceneFile}`;
     scene.alt = `${primary.alt || 'Crochet pet accessory'} shown on a pet`;
     scene.loading = 'lazy';
     scene.decoding = 'async';
+    // Keep the product photo visible if the optional lifestyle shot is unavailable.
+    scene.addEventListener('error', () => scene.remove(), {once: true});
+    scene.src = new URL(sceneFile, primary.src).href;
     visual.appendChild(scene);
   });
 });
