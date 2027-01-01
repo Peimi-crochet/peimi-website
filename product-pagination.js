@@ -38,6 +38,24 @@
   const totalPages = Math.ceil(cards.length / PAGE_SIZE);
   let currentPage = Math.min(Math.max(Number(new URLSearchParams(location.search).get('page')) || 1, 1), totalPages);
 
+  // Prepare just the next visible row, not the entire remaining catalogue.
+  function warmRow(page) {
+    if (page < 1 || page > totalPages || navigator.connection?.saveData) return;
+    const start = (page - 1) * PAGE_SIZE;
+    const count = window.innerWidth < 720 ? 2 : 4;
+    cards.slice(start, start + count).forEach(card => {
+      const image = card.querySelector('.prod-img img');
+      if (image && image.loading === 'lazy') {
+        image.fetchPriority = 'low';
+        image.loading = 'eager';
+      }
+    });
+  }
+  const nearPager = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) warmRow(currentPage + 1);
+  }, {rootMargin: '500px 0px'});
+  if (nearPager) nearPager.observe(pagination);
+
   function makeButton(text, page, options = {}) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -46,6 +64,8 @@
     button.disabled = Boolean(options.disabled);
     button.setAttribute('aria-label', options.label || `Page ${page}`);
     if (options.active) button.setAttribute('aria-current', 'page');
+    button.addEventListener('pointerenter', () => warmRow(page));
+    button.addEventListener('focus', () => warmRow(page));
     button.addEventListener('click', () => showPage(page, true));
     return button;
   }

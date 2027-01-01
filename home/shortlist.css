@@ -1,0 +1,136 @@
+html:has(.pm-list[open]) { overflow:hidden }
+.pm-list-saved[aria-pressed="true"] svg { fill:currentColor }
+.pm-list, .pm-list-summary {
+  --list-ink:#203e33;
+  --list-paper:#fffdf8;
+  --list-leaf:#476852;
+  --list-line:#d7ded3;
+  --list-rust:#a55635;
+  color:var(--list-ink);
+  font:400 15px/1.5 'DM Sans',Arial,sans-serif;
+  text-align:left;
+  text-transform:none;
+  letter-spacing:normal;
+}
+dialog.pm-list {
+  width:min(560px,calc(100% - 28px));
+  max-width:none;
+  max-height:none;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:20px;
+  background:var(--list-paper);
+  box-shadow:0 24px 80px #0d211948;
+  overflow:hidden;
+}
+.pm-list::backdrop { background:rgb(17 36 28 / .56) }
+.pm-list [hidden], .pm-list-total:empty { display:none }
+.pm-list-layout { display:flex;flex-direction:column;max-height:90vh;max-height:90dvh }
+.pm-list-head, .pm-list-foot { padding:24px 28px }
+.pm-list-head h2 {
+  color:var(--list-ink);
+  margin:0 36px 8px 0;
+  font:500 32px/1.16 Fraunces,Georgia,serif;
+  letter-spacing:-.03em;
+}
+.pm-list-head p { color:#526459;font-size:15px;line-height:1.5;margin:0 }
+.pm-list button, .pm-list-summary button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font:600 14px/1.35 'DM Sans',Arial,sans-serif;
+  color:var(--list-rust);
+  border:0;
+  background:none;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  padding:6px 0;
+}
+.pm-list .pm-list-close {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#f1f2e9;
+  color:var(--list-ink);
+  float:right;
+  margin:-4px -8px 0 8px;
+}
+.pm-list-rows {
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  border-block:1px solid var(--list-line);
+  padding:0 28px;
+  min-height:0;
+}
+.pm-list-row {
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr) 95px;
+  align-items:center;
+  gap:18px;
+  padding:16px 0;
+}
+.pm-list-row + .pm-list-row { border-top:1px solid var(--list-line) }
+.pm-list-row img {
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  height:auto;
+  border:0;
+  padding:0;
+  border-radius:10px;
+}
+.pm-list-product strong { display:block;line-height:1.3;font-weight:600;overflow-wrap:anywhere }
+.pm-list-qty { font-size:13px;font-weight:500;color:var(--list-leaf) }
+.pm-list-qty input, .pm-list-summary textarea {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  background:#fffefb;
+  border:1px solid #9dab9e;
+  padding:10px;
+  border-radius:8px;
+  margin-top:4px;
+  font:400 16px/1.25 'DM Sans',Arial,sans-serif;
+  color:var(--list-ink);
+}
+.pm-list .pm-list-total { text-align:center;margin:0 0 12px;font-size:14px;font-weight:600 }
+.pm-list .pm-list-apply, .pm-list .pm-list-browse {
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  font-weight:600;
+  line-height:1.4;
+  font-size:15px;
+  padding:13px 16px;
+  border-radius:50px;
+  color:var(--list-paper);
+  background:var(--list-ink);
+}
+.pm-list .pm-list-apply:not([hidden]), .pm-list .pm-list-browse { display:flex }
+.pm-list .pm-list-apply:not([hidden]) + .pm-list-browse {
+  padding-bottom:0;
+  color:var(--list-ink);
+  background:transparent;
+}
+.pm-list a:hover, .pm-list button:hover, .pm-list-summary button:hover { opacity:.82 }
+.pm-list :focus-visible, .pm-list-summary :focus-visible { outline:2px solid var(--list-rust);outline-offset:2px }
+.pm-list-summary { padding:12px 14px;margin:18px 0;border-radius:12px;background:#f1f3eb }
+.pm-list-edit { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap }
+.pm-list-edit label { font-weight:600;font-size:15px }
+.pm-list-summary textarea { font-size:14px;line-height:1.6;resize:vertical;min-height:64px }
+.pm-list-summary .pm-list-detach { margin-top:4px;font-size:13px;color:var(--list-leaf) }
+@media (max-width:520px) {
+  .pm-list-head, .pm-list-foot { padding:19px 18px }
+  .pm-list-head h2 { font-size:27px }
+  .pm-list-head p { font-size:14px }
+  .pm-list-rows { padding:0 18px }
+  .pm-list-row { grid-template-columns:64px minmax(0,1fr) 76px;gap:10px;padding:14px 0;font-size:14px }
+  .pm-list-qty input { padding:10px 6px }
+}
+@media (max-height:480px) {
+  .pm-list-layout { overflow-y:auto;display:block }
+  .pm-list-rows { overflow:visible }
+}
